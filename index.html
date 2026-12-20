@@ -18,15 +18,15 @@ header img{width:68px;height:68px;border-radius:18px;box-shadow:0 0 22px rgba(0,
 header h1{margin:0;font-size:27px;letter-spacing:.2px;background:linear-gradient(90deg,#fff,#bfe9ff 55%,#38c8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 header .sub{margin:2px 0 0;color:#a9d8f5;font-size:15px}
 .badge{display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid rgba(0,194,255,.7);border-radius:999px;color:#8fe6ff;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
-nav{position:sticky;top:0;z-index:20;background:rgba(5,11,20,.92);backdrop-filter:blur(8px);border-top:1px solid rgba(0,194,255,.25);border-bottom:1px solid rgba(0,194,255,.35)}
-nav .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;max-width:980px;margin:0 auto;scrollbar-width:none}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,18,30,.82);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-top:1px solid rgba(255,255,255,.16);padding-bottom:env(safe-area-inset-bottom)}
+nav .tabs{display:flex;gap:2px;overflow-x:auto;padding:7px 8px 5px;max-width:980px;margin:0 auto;scrollbar-width:none}
 nav .tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:76px;padding:9px 10px;border-radius:14px;border:1px solid rgba(110,200,255,.35);background:linear-gradient(180deg,rgba(10,35,60,.9),rgba(6,18,34,.9));color:#dff4ff;font-size:13px;font-weight:700;cursor:pointer}
-.tab svg{width:24px;height:24px;stroke:#38c8ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tab.ativa{background:linear-gradient(135deg,#0077ff,#00c2ff);color:#fff;box-shadow:0 0 16px rgba(0,194,255,.65);border-color:#8fe6ff}
-.tab.ativa svg{stroke:#fff}
-main{max-width:980px;margin:0 auto;padding:16px 14px 90px}
-.card{background:linear-gradient(180deg,rgba(10,32,56,.92),rgba(6,17,32,.94));border:1px solid rgba(0,194,255,.35);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 0 18px rgba(0,120,255,.14);position:relative}
+.tab{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:66px;padding:5px 6px;border-radius:12px;border:0;background:transparent;color:#9db8cc;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
+.tab svg{width:25px;height:25px;stroke:#9db8cc;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.ativa{background:transparent;color:#22d3ee;box-shadow:none}
+.tab.ativa svg{stroke:#22d3ee}
+main{max-width:980px;margin:0 auto;padding:14px 14px 140px}
+.card{background:rgba(16,34,54,.72);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px;margin:0 0 14px;box-shadow:0 0 18px rgba(0,120,255,.14);position:relative}
 .card:before,.card:after{content:"";position:absolute;width:18px;height:18px;border-color:#38c8ff;border-style:solid;opacity:.85}
 .card:before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-top-left-radius:18px}
 .card:after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-bottom-right-radius:18px}
@@ -66,9 +66,31 @@ textarea{min-height:74px;resize:vertical}
 .checks input{width:20px;height:20px;accent-color:#00aaff}
 .vazio{color:#a9d8f5;border:1px dashed rgba(110,200,255,.45);border-radius:13px;padding:14px;text-align:center}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:50;background:#062a4d;border:1px solid #38c8ff;color:#fff;padding:13px 18px;border-radius:13px;box-shadow:0 0 20px rgba(0,194,255,.6);display:none;max-width:92vw;text-align:center;font-weight:700}
-footer{max-width:980px;margin:0 auto;padding:0 16px 34px;color:#7fb6d9;font-size:13px;text-align:center}
+footer{max-width:980px;margin:0 auto;padding:0 16px 120px;color:#7fb6d9;font-size:13px;text-align:center}
 #printArea{display:none}
 @media print{body{background:#fff;color:#000}header,nav,main,footer,#toast{display:none!important}#printArea{display:block;color:#000;font-family:Arial,sans-serif;padding:24px}#printArea h1{font-size:22px}#printArea pre{white-space:pre-wrap;font-family:Arial,sans-serif;font-size:15px;line-height:1.6}}
+
+.iphone-top{max-width:980px;margin:12px auto 0;padding:0 12px}
+.iphone-frame{border:2px solid rgba(210,235,255,.55);border-radius:44px;padding:10px 14px 14px;background:linear-gradient(180deg,rgba(8,20,36,.92),rgba(5,13,24,.88));box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 26px rgba(0,194,255,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.statusbar{position:relative;display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font-size:14px;font-weight:700;color:#fff;min-height:34px}
+.dynamic-island{position:absolute;left:50%;transform:translateX(-50%);top:2px;width:118px;height:30px;background:#000;border-radius:999px;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:flex-end;padding-right:12px}
+.dynamic-island i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3b82f6,#0b1220 70%);display:block}
+.status-icons{display:flex;align-items:center;gap:6px}
+.status-icons svg{height:15px;stroke:#fff;fill:#fff}
+.iphone-frame header{padding:8px 4px 2px}
+.squircle{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#0ea5e9,#2563eb);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 12px rgba(0,140,255,.4);flex:0 0 auto}
+.squircle svg{width:27px;height:27px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ioslist{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);margin-top:12px}
+.iosrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:rgba(255,255,255,.055);color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.1);padding:11px 13px;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.iosrow:last-child{border-bottom:0}
+.iosrow .chev{margin-left:auto;color:#8ea6ba;font-size:22px;font-weight:400}
+.checks input{appearance:none;-webkit-appearance:none;width:48px;height:29px;border-radius:999px;background:#3a4756;position:relative;cursor:pointer;transition:background .2s;flex:0 0 auto;margin:0}
+.checks input:before{content:"";position:absolute;top:2px;left:2px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:left .2s}
+.checks input:checked{background:#30d158}
+.checks input:checked:before{left:21px}
+.btn{border-radius:15px}
+input,select,textarea{border-radius:13px}
+.item{border-radius:16px}
 </style>
 </head>
 <body>
@@ -99,8 +121,16 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 34px;color:#7fb6d9;font-size
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.5 16.5"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+<symbol id="i-lightning" viewBox="0 0 24 24"><path d="M13 2L5 13.5h5L9.5 22 19 10h-5.5z"/></symbol>
+<symbol id="i-usbc" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="6.5" rx="3.2"/><path d="M8 12.2h8"/></symbol>
+<symbol id="i-batterypct" viewBox="0 0 24 24"><rect x="2.5" y="8" width="17" height="8" rx="2.5"/><path d="M22 11v2"/><path d="M5 10.5h9v3H5z"/></symbol>
+<symbol id="i-signal" viewBox="0 0 24 24"><path d="M3 18v-3M8 18v-6M13 18V9M18 18V5" stroke-width="3"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 10a13 13 0 0 1 18 0M6.5 13.5a8 8 0 0 1 11 0"/><circle cx="12" cy="17.5" r="1.4"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></symbol>
 </defs></svg>
+<div class="iphone-top"><div class="iphone-frame">
+<div class="statusbar"><span id="statusHora">9:41</span><div class="dynamic-island" aria-hidden="true"><i></i></div>
+<span class="status-icons"><svg viewBox="0 0 24 24" width="20" aria-hidden="true"><use href="#i-signal"/></svg><svg viewBox="0 0 24 24" width="18" aria-hidden="true"><use href="#i-wifi"/></svg><svg viewBox="0 0 28 24" width="27" aria-hidden="true"><rect x="1.5" y="7" width="21" height="10" rx="3" fill="none" stroke="#fff" opacity=".55"/><rect x="3.5" y="9" width="15" height="6" rx="1.6" fill="#fff"/><path d="M25 10.5v3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span></div>
 <header>
 <img src="assets/icon-192.png" alt="Ícone Alexandre iPhone">
 <div>
@@ -109,6 +139,7 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 34px;color:#7fb6d9;font-size
 <span class="badge">Técnico Alexandre</span>
 </div>
 </header>
+</div></div>
 <nav><div class="tabs" id="tabs"></div></nav>
 <main id="app"><div class="card"><h2>Carregando o app do Alexandre…</h2><p class="sub">Um instante.</p></div></main>
 <footer>Alexandre iPhone — Assistência Técnica · Seus dados ficam salvos neste aparelho.</footer>
@@ -185,9 +216,12 @@ function vInicio(){
  +"<div class='stat'><b>"+brl(receber)+"</b><span>A receber</span></div>"
  +"<div class='stat'><b>"+vencendo.length+"</b><span>Garantias vencendo</span></div>"
  +"<div class='stat'><b>"+reposicao.length+"</b><span>Peças p/ repor</span></div></div>"
- +"<div class='acoes'><button class='btn' onclick=\"ir('os')\">"+ic("i-plus")+"Nova ordem de serviço</button>"
- +"<button class='btn sec' onclick=\"ir('orcamentos')\">"+ic("i-quote")+"Novo orçamento</button>"
- +"<button class='btn sec' onclick=\"ir('clientes')\">"+ic("i-users")+"Clientes</button></div></div>";
+ +"<div class='ioslist'>"
+ +"<button class='iosrow' onclick=\"ir('os')\"><span class='squircle'>"+ic("i-wrench")+"</span>Nova ordem de serviço<span class='chev'>›</span></button>"
+ +"<button class='iosrow' onclick=\"ir('orcamentos')\"><span class='squircle'>"+ic("i-quote")+"</span>Novo orçamento<span class='chev'>›</span></button>"
+ +"<button class='iosrow' onclick=\"ir('clientes')\"><span class='squircle'>"+ic("i-users")+"</span>Clientes<span class='chev'>›</span></button>"
+ +"<button class='iosrow' onclick=\"ir('pecas')\"><span class='squircle'>"+ic("i-batterypct")+"</span>Peças e baterias<span class='chev'>›</span></button>"
+ +"<button class='iosrow' onclick=\"ir('garantias')\"><span class='squircle'>"+ic("i-face")+"</span>Garantias e Face ID<span class='chev'>›</span></button></div></div>";
  h+=cardInstalar();
  if(prontas.length){h+='<div class="card"><h2>'+ic("i-check")+"Prontos para retirada</h2>"+prontas.map(function(o){return itemOS(o,true)}).join("")+"</div>"}
  if(vencendo.length){h+='<div class="card"><h2>'+ic("i-shield")+"Garantias vencendo em até 7 dias</h2>"+vencendo.map(function(o){return "<div class='item'><b class='titulo'>OS "+o.numero+" · "+esc(o.cliente)+"</b><div class='meta'>"+esc(o.modelo)+" · garantia até "+dataBR(garantiaFim(o))+"</div></div>"}).join("")+"</div>"}
@@ -425,7 +459,7 @@ function vServicos(){
  +"<div class='acoes'><button class='btn' onclick='salvarServico()'>"+ic("i-check")+(editando.servicos?"Salvar serviço":"Adicionar serviço")+"</button>"
  +(editando.servicos?"<button class='btn sec' onclick='cancelarEdicao(\"servicos\")'>Cancelar edição</button>":"")+"</div></div>";
  h+='<div class="card"><h2>'+ic("i-wrench")+"Catálogo ("+S.servicos.length+")</h2>"+S.servicos.map(function(x){
-  return "<div class='item'><div class='topo'><b class='titulo'>"+esc(x.nome)+"</b><span class='pill'>"+(num(x.preco)?brl(x.preco):"sob orçamento")+"</span></div>"
+  return "<div class='item'><div class='topo'><span style='display:flex;align-items:center;gap:11px'><span class='squircle'>"+ic(iconeServico(x.nome))+"</span><b class='titulo'>"+esc(x.nome)+"</b></span><span class='pill'>"+(num(x.preco)?brl(x.preco):"sob orçamento")+"</span></div>"
   +"<div class='meta'>"+esc(x.desc||"")+(x.tempo?"\nTempo estimado: "+esc(x.tempo):"")+"</div>"
   +"<div class='acoes'><button class='btn mini' onclick=\"pedirOrcamento('"+x.id+"')\">"+ic("i-chat")+"Pedir orçamento</button>"
   +"<button class='btn mini sec' onclick=\"editarItem('servicos','"+x.id+"')\">"+ic("i-edit")+"Editar</button>"
@@ -435,6 +469,12 @@ function salvarServico(){var nome=$("srvNome").value.trim();if(!nome){toast("Inf
  var d={nome:nome,desc:$("srvDesc").value.trim(),preco:$("srvPreco").value?num($("srvPreco").value):"",tempo:$("srvTempo").value.trim(),icone:"i-wrench"};
  if(editando.servicos){Object.assign(S.servicos.filter(function(x){return x.id===editando.servicos.id})[0],d);editando.servicos=null}else S.servicos.push(Object.assign({id:uid()},d));
  salvar();toast("Serviço salvo.");render()}
+function iconeServico(nome){var n=String(nome||"").toLowerCase();
+ if(n.indexOf("tela")>=0)return "i-screen";if(n.indexOf("bateria")>=0)return "i-batterypct";
+ if(n.indexOf("conector")>=0||n.indexOf("carga")>=0)return "i-usbc";if(n.indexOf("câmera")>=0||n.indexOf("camera")>=0)return "i-camera";
+ if(n.indexOf("face")>=0)return "i-face";if(n.indexOf("placa")>=0||n.indexOf("microssolda")>=0)return "i-chip";
+ if(n.indexOf("dado")>=0)return "i-shield";if(n.indexOf("película")>=0||n.indexOf("pelicula")>=0||n.indexOf("capinha")>=0)return "i-phone";
+ return "i-wrench"}
 function pedirOrcamento(id){var x=S.servicos.filter(function(s){return s.id===id})[0];
  waConfig("Olá, Alexandre! Quero um orçamento de "+x.nome+" para meu iPhone. Pode me passar o valor e o prazo?")}
 function vGarantias(){
@@ -480,7 +520,8 @@ function excluir(col,id){if(!confirm("Excluir este item?"))return;S[col]=S[col].
 function render(){
  var v={inicio:vInicio,os:vOS,clientes:vClientes,orcamentos:vOrcamentos,pecas:vPecas,agenda:vAgenda,financeiro:vFinanceiro,servicos:vServicos,garantias:vGarantias,ajustes:vAjustes};
  try{$("app").innerHTML=v[aba]()}catch(e){$("app").innerHTML='<div class="card"><h2>Algo travou nesta tela</h2><p class="sub">Toque em outra aba ou recarregue o app. Seus dados salvos não foram apagados.</p><button class="btn" onclick="location.reload()">Recarregar</button></div>'}}
-cabecalho();montarTabs();render();
+function relogioStatus(){var el=$("statusHora");if(!el)return;var d=new Date();el.textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
+cabecalho();montarTabs();render();relogioStatus();setInterval(relogioStatus,30000);
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
