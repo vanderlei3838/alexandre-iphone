@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alexandre iPhone — Assistência Técnica</title>
+<meta name="description" content="Alexandre iPhone Assistência Técnica: ordens de serviço, clientes, orçamentos, peças, agenda, financeiro, serviços e garantias.">
+<meta name="theme-color" content="#050b14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(0,194,255,.22),transparent 60%),radial-gradient(700px 450px at -10% 20%,rgba(0,110,255,.18),transparent 60%),linear-gradient(180deg,#050b14,#071426 55%,#050b14);color:#fff;min-height:100vh}
+a{color:#4dd8ff}
+header{padding:16px 16px 10px;display:flex;gap:14px;align-items:center;max-width:980px;margin:0 auto}
+header img{width:68px;height:68px;border-radius:18px;box-shadow:0 0 22px rgba(0,194,255,.55);border:1px solid rgba(120,220,255,.6)}
+header h1{margin:0;font-size:27px;letter-spacing:.2px;background:linear-gradient(90deg,#fff,#bfe9ff 55%,#38c8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header .sub{margin:2px 0 0;color:#a9d8f5;font-size:15px}
+.badge{display:inline-block;margin-top:6px;padding:3px 10px;border:1px solid rgba(0,194,255,.7);border-radius:999px;color:#8fe6ff;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+nav{position:sticky;top:0;z-index:20;background:rgba(5,11,20,.92);backdrop-filter:blur(8px);border-top:1px solid rgba(0,194,255,.25);border-bottom:1px solid rgba(0,194,255,.35)}
+nav .tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;max-width:980px;margin:0 auto;scrollbar-width:none}
+nav .tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:76px;padding:9px 10px;border-radius:14px;border:1px solid rgba(110,200,255,.35);background:linear-gradient(180deg,rgba(10,35,60,.9),rgba(6,18,34,.9));color:#dff4ff;font-size:13px;font-weight:700;cursor:pointer}
+.tab svg{width:24px;height:24px;stroke:#38c8ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.ativa{background:linear-gradient(135deg,#0077ff,#00c2ff);color:#fff;box-shadow:0 0 16px rgba(0,194,255,.65);border-color:#8fe6ff}
+.tab.ativa svg{stroke:#fff}
+main{max-width:980px;margin:0 auto;padding:16px 14px 90px}
+.card{background:linear-gradient(180deg,rgba(10,32,56,.92),rgba(6,17,32,.94));border:1px solid rgba(0,194,255,.35);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 0 18px rgba(0,120,255,.14);position:relative}
+.card:before,.card:after{content:"";position:absolute;width:18px;height:18px;border-color:#38c8ff;border-style:solid;opacity:.85}
+.card:before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-top-left-radius:18px}
+.card:after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-bottom-right-radius:18px}
+h2{margin:0 0 8px;font-size:21px;display:flex;align-items:center;gap:9px}
+h2 svg,h3 svg{width:25px;height:25px;stroke:#38c8ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+h3{margin:14px 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+p.sub{color:#b7dcf5;margin:4px 0 12px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:rgba(0,60,110,.35);border:1px solid rgba(0,194,255,.4);border-radius:14px;padding:13px}
+.stat b{display:block;font-size:24px;color:#8fe6ff}
+.stat span{color:#cfeaff;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:13px;padding:13px 16px;font-size:16px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#0077ff,#00c2ff);color:#fff;box-shadow:0 0 14px rgba(0,194,255,.45);text-decoration:none;min-height:50px}
+.btn svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.btn.bloco{display:flex;width:100%}
+.btn.sec{background:rgba(8,35,62,.95);border:1px solid rgba(110,200,255,.55);box-shadow:none;color:#dff4ff}
+.btn.sec svg{stroke:#38c8ff}
+.btn.perigo{background:linear-gradient(135deg,#8f1d2c,#d63a4a);box-shadow:none}
+.btn.mini{padding:9px 12px;font-size:14px;min-height:42px;border-radius:11px}
+.btn.mini svg{width:17px;height:17px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+label{display:block;font-size:14px;font-weight:700;color:#cfeaff;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(110,200,255,.5);background:rgba(3,14,27,.9);color:#fff;font-size:16px}
+textarea{min-height:74px;resize:vertical}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.duas{grid-template-columns:1fr}header h1{font-size:24px}}
+.item{border:1px solid rgba(110,200,255,.3);background:rgba(4,20,38,.75);border-radius:14px;padding:13px;margin:10px 0}
+.item .topo{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item b.titulo{font-size:17px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(0,119,255,.28);border:1px solid rgba(0,194,255,.65);color:#bdefff;white-space:nowrap}
+.pill.ok{background:rgba(0,180,120,.22);border-color:#2ee6a8;color:#a7ffd9}
+.pill.alerta{background:rgba(255,170,0,.18);border-color:#ffb020;color:#ffe1a1}
+.pill.ruim{background:rgba(214,58,74,.2);border-color:#ff6b7a;color:#ffc2c9}
+.meta{color:#b7dcf5;font-size:14px;line-height:1.55;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+.valor{color:#8fe6ff;font-weight:800}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px}
+.checks label{display:flex;align-items:center;gap:8px;margin:0;padding:10px;border:1px solid rgba(110,200,255,.35);border-radius:11px;background:rgba(4,20,38,.7);font-size:14px}
+.checks input{width:20px;height:20px;accent-color:#00aaff}
+.vazio{color:#a9d8f5;border:1px dashed rgba(110,200,255,.45);border-radius:13px;padding:14px;text-align:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:50;background:#062a4d;border:1px solid #38c8ff;color:#fff;padding:13px 18px;border-radius:13px;box-shadow:0 0 20px rgba(0,194,255,.6);display:none;max-width:92vw;text-align:center;font-weight:700}
+footer{max-width:980px;margin:0 auto;padding:0 16px 34px;color:#7fb6d9;font-size:13px;text-align:center}
+#printArea{display:none}
+@media print{body{background:#fff;color:#000}header,nav,main,footer,#toast{display:none!important}#printArea{display:block;color:#000;font-family:Arial,sans-serif;padding:24px}#printArea h1{font-size:22px}#printArea pre{white-space:pre-wrap;font-family:Arial,sans-serif;font-size:15px;line-height:1.6}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6l-3 3-3-1-1-3z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16 15.2c2.6.2 4.6 1.7 5.3 4.8"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V3M14 7V3M10 21v-4M14 21v-4M7 10H3M7 14H3M21 10h-4M21 14h-4"/></symbol>
+<symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="8" width="17" height="8" rx="2"/><path d="M22 11v2"/><path d="M11 9.5L8.8 12.4h2.4L9.6 15"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M8 8l4 3-2.5 2L14 17"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="i-face" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="9" cy="10" r=".6"/><circle cx="15" cy="10" r=".6"/><path d="M9.5 15.5c1.5 1 3.5 1 5 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4.5"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v11a2 2 0 0 0 2 2h16v-9H6a3 3 0 0 1-3-3z"/><circle cx="16.5" cy="15.5" r="1"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.5 9.5c.5 3 3 5.5 6 6l1.5-1.5 2.5 1c-.3 1.5-1.4 2.2-3 2C10 16.3 7.7 14 7 8.5c-.2-1.6.5-2.7 2-3l1 2.5z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 6.5l3 3"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.5 16.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></symbol>
+</defs></svg>
+<header>
+<img src="assets/icon-192.png" alt="Ícone Alexandre iPhone">
+<div>
+<h1 id="hdrNome">Alexandre iPhone</h1>
+<p class="sub" id="hdrSub">Assistência Técnica especializada em iPhone</p>
+<span class="badge">Técnico Alexandre</span>
+</div>
+</header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main id="app"><div class="card"><h2>Carregando o app do Alexandre…</h2><p class="sub">Um instante.</p></div></main>
+<footer>Alexandre iPhone — Assistência Técnica · Seus dados ficam salvos neste aparelho.</footer>
+<div id="toast" role="status"></div>
+<div id="printArea"></div>
+<script>
+"use strict";
+var KEY="alexandre-iphone-v1";
+var MODELOS=["iPhone 6s","iPhone 6s Plus","iPhone 7","iPhone 7 Plus","iPhone 8","iPhone 8 Plus","iPhone X","iPhone XR","iPhone XS","iPhone XS Max","iPhone 11","iPhone 11 Pro","iPhone 11 Pro Max","iPhone 12","iPhone 12 mini","iPhone 12 Pro","iPhone 12 Pro Max","iPhone 13","iPhone 13 mini","iPhone 13 Pro","iPhone 13 Pro Max","iPhone 14","iPhone 14 Plus","iPhone 14 Pro","iPhone 14 Pro Max","iPhone 15","iPhone 15 Plus","iPhone 15 Pro","iPhone 15 Pro Max","iPhone 16","iPhone 16 Plus","iPhone 16 Pro","iPhone 16 Pro Max","Outro"];
+var STATUS_OS=["Recebido","Diagnóstico","Aguardando aprovação","Aguardando peça","Em reparo","Testes","Pronto","Entregue","Sem conserto"];
+var CHECKS=["Liga","Face ID / Touch ID","Câmera frontal","Câmera traseira","Microfone","Alto-falante","Wi-Fi","Carrega","Botões","Tela sem trinca"];
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function hoje(){return new Date().toISOString().slice(0,10)}
+function servicosPadrao(){return [
+ {id:uid(),nome:"Troca de tela",desc:"Tela nova com teste completo de toque, brilho e True Tone quando aplicável.",preco:"",tempo:"",icone:"i-screen"},
+ {id:uid(),nome:"Troca de bateria",desc:"Bateria nova com teste de carga e saúde da bateria.",preco:"",tempo:"",icone:"i-battery"},
+ {id:uid(),nome:"Conector de carga",desc:"Reparo ou troca do conector de carga e limpeza completa.",preco:"",tempo:"",icone:"i-chip"},
+ {id:uid(),nome:"Câmeras",desc:"Troca e teste de câmera frontal e traseira.",preco:"",tempo:"",icone:"i-camera"},
+ {id:uid(),nome:"Face ID",desc:"Diagnóstico e reparo do Face ID.",preco:"",tempo:"",icone:"i-face"},
+ {id:uid(),nome:"Placa / microssolda",desc:"Diagnóstico de placa, curtos, falhas de carga e microssolda.",preco:"",tempo:"",icone:"i-chip"},
+ {id:uid(),nome:"Software e atualização",desc:"Atualização, restauração e correção de travamentos.",preco:"",tempo:"",icone:"i-gear"},
+ {id:uid(),nome:"Recuperação de dados",desc:"Tentativa de recuperação de fotos, contatos e arquivos.",preco:"",tempo:"",icone:"i-shield"},
+ {id:uid(),nome:"Limpeza completa",desc:"Limpeza interna, alto-falantes e conectores.",preco:"",tempo:"",icone:"i-wrench"},
+ {id:uid(),nome:"Película e capinha",desc:"Aplicação de película e capinhas de proteção.",preco:"",tempo:"",icone:"i-phone"}]}
+function estadoPadrao(){
+ var cli={id:uid(),nome:"Cliente exemplo",whats:"",endereco:"",obs:"Exemplo — apague em Ajustes.",exemplo:true};
+ return {config:{nome:"Alexandre iPhone",tecnico:"Alexandre",whatsapp:"",endereco:"",cidade:"",instagram:"",pix:"",horario:"",msgPronto:"Olá, {nome}! Aqui é o Alexandre, da Alexandre iPhone. Seu {modelo} (OS {os}) está pronto para retirada. Total: {total}. Obrigado pela confiança!"},
+ seqOS:1,clientes:[cli],
+ os:[{id:uid(),numero:1,clienteId:cli.id,cliente:"Cliente exemplo",clienteWhats:"",modelo:"iPhone 11",cor:"Preto",capacidade:"128 GB",imei:"",defeito:"Tela trincada (exemplo)",diagnostico:"",estadoEntrada:"Tela trincada, carcaça ok",checklist:{"Liga":true,"Face ID / Touch ID":true},senha:"",pecaId:"",pecaNome:"Tela (exemplo)",pecaCusto:0,pecaValor:0,maoObra:0,desconto:0,entrada:0,prazo:hoje(),status:"Recebido",garantiaDias:90,obs:"Exemplo — apague em Ajustes.",dataEntrada:hoje(),dataEntrega:"",exemplo:true}],
+ orcamentos:[],pecas:[{id:uid(),nome:"Tela (exemplo)",tipo:"Tela",modelo:"iPhone 11",qtd:1,custo:0,venda:0,minimo:1,exemplo:true}],
+ agenda:[],financeiro:[],servicos:servicosPadrao()}}
+var S;
+try{var raw=localStorage.getItem(KEY);S=raw?JSON.parse(raw):estadoPadrao()}catch(e){S=estadoPadrao()}
+if(!S.config)S=estadoPadrao();
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Não consegui salvar neste aparelho.")}}
+function $(id){return document.getElementById(id)}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(v){var n=parseFloat(String(v||"0").replace(",","."));return isNaN(n)?0:n}
+function brl(v){return "R$ "+num(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function dataBR(d){if(!d)return"—";var p=String(d).slice(0,10).split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d}
+function ic(n){return '<svg aria-hidden="true"><use href="#'+n+'"/></svg>'}
+var toastT=null;
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toastT);toastT=setTimeout(function(){t.style.display="none"},3600)}
+function soDigitos(v){return String(v||"").replace(/\D/g,"")}
+function waLink(numero,texto){var d=soDigitos(numero);if(d.length===10||d.length===11)d="55"+d;return "https://wa.me/"+d+"?text="+encodeURIComponent(texto)}
+function waConfig(texto){if(!soDigitos(S.config.whatsapp)){toast("Cadastre o WhatsApp do Alexandre em Ajustes primeiro.");ir("ajustes");return}window.open(waLink(S.config.whatsapp,texto),"_blank")}
+function waCliente(numero,texto){if(!soDigitos(numero)){toast("Este cliente está sem WhatsApp cadastrado.");return}window.open(waLink(numero,texto),"_blank")}
+function copiar(texto){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(function(){toast("Copiado!")},function(){toast("Não consegui copiar.")})}else toast("Copiar não disponível aqui.")}
+function totalOS(o){return num(o.pecaValor)+num(o.maoObra)-num(o.desconto)}
+function restanteOS(o){return totalOS(o)-num(o.entrada)}
+function aberta(o){return o.status!=="Entregue"&&o.status!=="Sem conserto"}
+function garantiaFim(o){if(!o.dataEntrega||!num(o.garantiaDias))return"";var d=new Date(o.dataEntrega+"T12:00:00");d.setDate(d.getDate()+num(o.garantiaDias));return d.toISOString().slice(0,10)}
+function diasAte(d){if(!d)return null;return Math.round((new Date(d+"T12:00:00")-new Date(hoje()+"T12:00:00"))/86400000)}
+var TABS=[["inicio","Início","i-home"],["os","Ordens","i-wrench"],["clientes","Clientes","i-users"],["orcamentos","Orçamentos","i-quote"],["pecas","Peças","i-chip"],["agenda","Agenda","i-cal"],["financeiro","Financeiro","i-wallet"],["servicos","Serviços","i-phone"],["garantias","Garantias","i-shield"],["ajustes","Ajustes","i-gear"]];
+var aba="inicio",editando={},buscaOS="";
+function montarTabs(){$("tabs").innerHTML=TABS.map(function(t){return '<button class="tab'+(aba===t[0]?" ativa":"")+'" onclick="ir(\''+t[0]+'\')">'+ic(t[2])+t[1]+"</button>"}).join("")}
+function ir(a){aba=a;montarTabs();render();window.scrollTo(0,0)}
+function cabecalho(){$("hdrNome").textContent=S.config.nome||"Alexandre iPhone";$("hdrSub").textContent="Assistência Técnica especializada em iPhone"+(S.config.cidade?" · "+S.config.cidade:"")}
+var promptInstalar=null,instalado=false;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();promptInstalar=e;if(aba==="inicio")render()});
+window.addEventListener("appinstalled",function(){instalado=true;promptInstalar=null;toast("Aplicativo instalado!");render()});
+function instalarApp(){if(instalado){toast("O aplicativo já está instalado.");return}if(promptInstalar){promptInstalar.prompt();promptInstalar.userChoice.then(function(){promptInstalar=null})}else toast("Use os três pontinhos do navegador: Instalar aplicativo ou Adicionar à tela inicial.")}
+function cardInstalar(){return '<div class="card"><h2>'+ic("i-download")+"Instalar aplicativo</h2><p class='sub'>Instale o app do Alexandre na tela inicial: abre como aplicativo, com ícone próprio e funciona sem internet. Pelo link também funciona igual.</p><button class='btn bloco' onclick='instalarApp()'>"+ic("i-download")+(instalado?"Aplicativo instalado":"Instalar aplicativo")+"</button><p class='sub' style='margin-top:10px'>Se o botão não abrir a instalação, toque nos três pontinhos do navegador e escolha “Instalar aplicativo” ou “Adicionar à tela inicial”.</p></div>"}
+function vInicio(){
+ var abertas=S.os.filter(aberta),prontas=S.os.filter(function(o){return o.status==="Pronto"});
+ var aguardando=S.os.filter(function(o){return o.status==="Aguardando aprovação"}).length+S.orcamentos.filter(function(o){return o.status==="Aguardando"}).length;
+ var receber=S.os.filter(aberta).reduce(function(a,o){return a+Math.max(0,restanteOS(o))},0);
+ var vencendo=S.os.filter(function(o){var f=garantiaFim(o),d=diasAte(f);return o.status==="Entregue"&&d!==null&&d>=0&&d<=7});
+ var reposicao=S.pecas.filter(function(p){return num(p.qtd)<=num(p.minimo)});
+ var h='<div class="card"><h2>'+ic("i-home")+"Painel do Alexandre</h2><p class='sub'>Assistência técnica de iPhone: ordens de serviço, peças, clientes e garantias num lugar só.</p><div class='grid'>"
+ +"<div class='stat'><b>"+abertas.length+"</b><span>OS abertas</span></div>"
+ +"<div class='stat'><b>"+prontas.length+"</b><span>Prontos p/ retirada</span></div>"
+ +"<div class='stat'><b>"+aguardando+"</b><span>Aguardando aprovação</span></div>"
+ +"<div class='stat'><b>"+brl(receber)+"</b><span>A receber</span></div>"
+ +"<div class='stat'><b>"+vencendo.length+"</b><span>Garantias vencendo</span></div>"
+ +"<div class='stat'><b>"+reposicao.length+"</b><span>Peças p/ repor</span></div></div>"
+ +"<div class='acoes'><button class='btn' onclick=\"ir('os')\">"+ic("i-plus")+"Nova ordem de serviço</button>"
+ +"<button class='btn sec' onclick=\"ir('orcamentos')\">"+ic("i-quote")+"Novo orçamento</button>"
+ +"<button class='btn sec' onclick=\"ir('clientes')\">"+ic("i-users")+"Clientes</button></div></div>";
+ h+=cardInstalar();
+ if(prontas.length){h+='<div class="card"><h2>'+ic("i-check")+"Prontos para retirada</h2>"+prontas.map(function(o){return itemOS(o,true)}).join("")+"</div>"}
+ if(vencendo.length){h+='<div class="card"><h2>'+ic("i-shield")+"Garantias vencendo em até 7 dias</h2>"+vencendo.map(function(o){return "<div class='item'><b class='titulo'>OS "+o.numero+" · "+esc(o.cliente)+"</b><div class='meta'>"+esc(o.modelo)+" · garantia até "+dataBR(garantiaFim(o))+"</div></div>"}).join("")+"</div>"}
+ if(reposicao.length){h+='<div class="card"><h2>'+ic("i-alert")+"Peças para repor</h2>"+reposicao.map(function(p){return "<div class='item'><b class='titulo'>"+esc(p.nome)+"</b><div class='meta'>"+esc(p.modelo)+" · estoque: "+num(p.qtd)+"</div></div>"}).join("")+"</div>"}
+ return h}
+function pillStatus(st){var c=st==="Pronto"||st==="Entregue"?"ok":(st==="Aguardando aprovação"||st==="Aguardando peça"?"alerta":(st==="Sem conserto"?"ruim":""));return "<span class='pill "+c+"'>"+esc(st)+"</span>"}
+function itemOS(o,compacto){
+ var h="<div class='item'><div class='topo'><b class='titulo'>OS "+o.numero+" · "+esc(o.cliente)+(o.exemplo?" (exemplo)":"")+"</b>"+pillStatus(o.status)+"</div>"
+ +"<div class='meta'>"+esc(o.modelo)+(o.capacidade?" · "+esc(o.capacidade):"")+(o.cor?" · "+esc(o.cor):"")+"\nDefeito: "+esc(o.defeito||"—")+"\nTotal <span class='valor'>"+brl(totalOS(o))+"</span> · entrada "+brl(o.entrada)+" · restante <span class='valor'>"+brl(restanteOS(o))+"</span>"+(o.prazo?"\nPrazo: "+dataBR(o.prazo):"")+"</div>"
+ +"<div class='acoes'>";
+ if(aberta(o)&&o.status!=="Pronto")h+="<button class='btn mini' onclick=\"avancarOS('"+o.id+"')\">"+ic("i-arrow")+"Avançar status</button>";
+ if(o.status==="Pronto")h+="<button class='btn mini' onclick=\"avisarPronto('"+o.id+"')\">"+ic("i-chat")+"Avisar no WhatsApp</button><button class='btn mini sec' onclick=\"avancarOS('"+o.id+"')\">"+ic("i-check")+"Marcar entregue</button>";
+ if(!compacto)h+="<button class='btn mini sec' onclick=\"editarOS('"+o.id+"')\">"+ic("i-edit")+"Editar</button>"
+ +"<button class='btn mini sec' onclick=\"resumoOS('"+o.id+"')\">"+ic("i-chat")+"Resumo p/ cliente</button>"
+ +"<button class='btn mini sec' onclick=\"imprimirOS('"+o.id+"')\">"+ic("i-print")+"Comprovante</button>"
+ +"<button class='btn mini perigo' onclick=\"excluir('os','"+o.id+"')\">"+ic("i-trash")+"Excluir</button>";
+ return h+"</div></div>"}
+function formOS(){
+ var o=editando.os||{status:"Recebido",garantiaDias:90,prazo:hoje()};
+ var cliOpts='<option value="">— cliente avulso —</option>'+S.clientes.map(function(c){return '<option value="'+c.id+'"'+(o.clienteId===c.id?" selected":"")+">"+esc(c.nome)+"</option>"}).join("");
+ var modOpts=MODELOS.map(function(m){return '<option'+(o.modelo===m?" selected":"")+">"+m+"</option>"}).join("");
+ var stOpts=STATUS_OS.map(function(s){return '<option'+(o.status===s?" selected":"")+">"+s+"</option>"}).join("");
+ var pecaOpts='<option value="">— sem baixar do estoque —</option>'+S.pecas.map(function(p){return '<option value="'+p.id+'"'+(o.pecaId===p.id?" selected":"")+">"+esc(p.nome)+" · "+esc(p.modelo)+" (estoque "+num(p.qtd)+")</option>"}).join("");
+ var checks=CHECKS.map(function(c){var on=o.checklist&&o.checklist[c];return "<label><input type='checkbox' class='chkEntrada' value='"+esc(c)+"'"+(on?" checked":"")+">"+esc(c)+"</label>"}).join("");
+ return '<div class="card"><h2>'+ic("i-wrench")+(editando.os?"Editar ordem de serviço":"Nova ordem de serviço")+"</h2>"
+ +"<label>Cliente cadastrado</label><select id='osClienteId' onchange='preencherClienteOS()'>"+cliOpts+"</select>"
+ +"<div class='duas'><div><label>Nome do cliente</label><input id='osCliente' value='"+esc(o.cliente||"")+"' placeholder='Nome completo'></div>"
+ +"<div><label>WhatsApp do cliente</label><input id='osClienteWhats' inputmode='tel' value='"+esc(o.clienteWhats||"")+"' placeholder='(14) 90000-0000'></div></div>"
+ +"<div class='duas'><div><label>Modelo do iPhone</label><select id='osModelo'>"+modOpts+"</select></div>"
+ +"<div><label>Capacidade</label><input id='osCapacidade' value='"+esc(o.capacidade||"")+"' placeholder='128 GB'></div></div>"
+ +"<div class='duas'><div><label>Cor</label><input id='osCor' value='"+esc(o.cor||"")+"'></div>"
+ +"<div><label>IMEI / número de série (opcional)</label><input id='osImei' value='"+esc(o.imei||"")+"'></div></div>"
+ +"<label>Defeito relatado</label><textarea id='osDefeito'>"+esc(o.defeito||"")+"</textarea>"
+ +"<label>Diagnóstico do Alexandre</label><textarea id='osDiagnostico'>"+esc(o.diagnostico||"")+"</textarea>"
+ +"<label>Estado do aparelho na entrada</label><input id='osEstado' value='"+esc(o.estadoEntrada||"")+"' placeholder='Ex.: tela trincada, marcas na carcaça'>"
+ +"<label>Checklist de entrada (o que está funcionando)</label><div class='checks'>"+checks+"</div>"
+ +"<label>Senha / padrão (opcional — fica só neste aparelho)</label><input id='osSenha' value='"+esc(o.senha||"")+"' autocomplete='off'>"
+ +"<label>Peça do estoque (baixa 1 unidade ao salvar OS nova)</label><select id='osPecaId' onchange='preencherPecaOS()'>"+pecaOpts+"</select>"
+ +"<label>Peça / serviço</label><input id='osPecaNome' value='"+esc(o.pecaNome||"")+"' placeholder='Ex.: tela nova, bateria'>"
+ +"<div class='duas'><div><label>Custo da peça (R$)</label><input id='osPecaCusto' inputmode='decimal' value='"+(o.pecaCusto||"")+"'></div>"
+ +"<div><label>Valor da peça p/ cliente (R$)</label><input id='osPecaValor' inputmode='decimal' value='"+(o.pecaValor||"")+"'></div></div>"
+ +"<div class='duas'><div><label>Mão de obra (R$)</label><input id='osMaoObra' inputmode='decimal' value='"+(o.maoObra||"")+"'></div>"
+ +"<div><label>Desconto (R$)</label><input id='osDesconto' inputmode='decimal' value='"+(o.desconto||"")+"'></div></div>"
+ +"<div class='duas'><div><label>Entrada / sinal (R$)</label><input id='osEntrada' inputmode='decimal' value='"+(o.entrada||"")+"'></div>"
+ +"<div><label>Prazo</label><input id='osPrazo' type='date' value='"+esc(o.prazo||hoje())+"'></div></div>"
+ +"<div class='duas'><div><label>Status</label><select id='osStatus'>"+stOpts+"</select></div>"
+ +"<div><label>Garantia (dias)</label><input id='osGarantia' inputmode='numeric' value='"+(o.garantiaDias==null?90:o.garantiaDias)+"'></div></div>"
+ +"<label>Observações</label><textarea id='osObs'>"+esc(o.obs||"")+"</textarea>"
+ +"<div class='acoes'><button class='btn' onclick='salvarOS()'>"+ic("i-check")+"Salvar OS</button>"
+ +(editando.os?"<button class='btn sec' onclick='cancelarEdicao(\"os\")'>Cancelar edição</button>":"")+"</div></div>"}
+function vOS(){
+ var lista=S.os.slice().sort(function(a,b){return b.numero-a.numero});
+ if(buscaOS){var q=buscaOS.toLowerCase();lista=lista.filter(function(o){return (o.cliente+" "+o.modelo+" "+o.numero+" "+o.status).toLowerCase().indexOf(q)>=0})}
+ return formOS()+'<div class="card"><h2>'+ic("i-search")+"Ordens de serviço ("+S.os.length+")</h2>"
+ +"<input id='buscaOS' placeholder='Buscar por cliente, modelo, nº da OS ou status' value='"+esc(buscaOS)+"' oninput='buscaOS=this.value;renderListaOS()'>"
+ +"<div id='listaOS'>"+(lista.length?lista.map(function(o){return itemOS(o)}).join(""):"<p class='vazio'>Nenhuma OS encontrada.</p>")+"</div></div>"}
+function renderListaOS(){var el=$("listaOS");if(!el)return;var lista=S.os.slice().sort(function(a,b){return b.numero-a.numero});if(buscaOS){var q=buscaOS.toLowerCase();lista=lista.filter(function(o){return (o.cliente+" "+o.modelo+" "+o.numero+" "+o.status).toLowerCase().indexOf(q)>=0})}el.innerHTML=lista.length?lista.map(function(o){return itemOS(o)}).join(""):"<p class='vazio'>Nenhuma OS encontrada.</p>"}
+function preencherClienteOS(){var c=S.clientes.filter(function(x){return x.id===$("osClienteId").value})[0];if(c){$("osCliente").value=c.nome;$("osClienteWhats").value=c.whats||""}}
+function preencherPecaOS(){var p=S.pecas.filter(function(x){return x.id===$("osPecaId").value})[0];if(p){$("osPecaNome").value=p.nome;$("osPecaCusto").value=p.custo||"";$("osPecaValor").value=p.venda||""}}
+function salvarOS(){
+ var cliente=$("osCliente").value.trim();if(!cliente){toast("Informe o nome do cliente.");return}
+ var checks={};Array.prototype.forEach.call(document.querySelectorAll(".chkEntrada"),function(c){if(c.checked)checks[c.value]=true});
+ var dados={clienteId:$("osClienteId").value,cliente:cliente,clienteWhats:$("osClienteWhats").value.trim(),modelo:$("osModelo").value,capacidade:$("osCapacidade").value.trim(),cor:$("osCor").value.trim(),imei:$("osImei").value.trim(),defeito:$("osDefeito").value.trim(),diagnostico:$("osDiagnostico").value.trim(),estadoEntrada:$("osEstado").value.trim(),checklist:checks,senha:$("osSenha").value,pecaId:$("osPecaId").value,pecaNome:$("osPecaNome").value.trim(),pecaCusto:num($("osPecaCusto").value),pecaValor:num($("osPecaValor").value),maoObra:num($("osMaoObra").value),desconto:num($("osDesconto").value),entrada:num($("osEntrada").value),prazo:$("osPrazo").value,status:$("osStatus").value,garantiaDias:num($("osGarantia").value),obs:$("osObs").value.trim()};
+ if(editando.os){var o=S.os.filter(function(x){return x.id===editando.os.id})[0];Object.assign(o,dados);if(o.status==="Entregue"&&!o.dataEntrega)o.dataEntrega=hoje();editando.os=null;toast("OS "+o.numero+" atualizada. Total "+brl(totalOS(o)))}
+ else{var nova=Object.assign({id:uid(),numero:S.seqOS++,dataEntrada:hoje(),dataEntrega:dados.status==="Entregue"?hoje():""},dados);
+  if(nova.pecaId){var p=S.pecas.filter(function(x){return x.id===nova.pecaId})[0];if(p&&num(p.qtd)>0){p.qtd=num(p.qtd)-1;nova.baixada=true}}
+  S.os.push(nova);toast("OS "+nova.numero+" criada. Total "+brl(totalOS(nova))+" · restante "+brl(restanteOS(nova)))}
+ salvar();render()}
+function editarOS(id){editando.os=S.os.filter(function(o){return o.id===id})[0];render();window.scrollTo(0,0)}
+function avancarOS(id){var o=S.os.filter(function(x){return x.id===id})[0];var i=STATUS_OS.indexOf(o.status);if(i<0||o.status==="Entregue"||o.status==="Sem conserto")return;o.status=STATUS_OS[Math.min(i+1,STATUS_OS.indexOf("Entregue"))];if(o.status==="Entregue")o.dataEntrega=hoje();salvar();toast("OS "+o.numero+": "+o.status);render()}
+function textoOS(o){return "Alexandre iPhone — Assistência Técnica\nOS "+o.numero+" · "+o.cliente+"\nAparelho: "+o.modelo+(o.capacidade?" "+o.capacidade:"")+(o.cor?" · "+o.cor:"")+"\nDefeito: "+(o.defeito||"—")+(o.diagnostico?"\nDiagnóstico: "+o.diagnostico:"")+"\nStatus: "+o.status+"\nTotal: "+brl(totalOS(o))+" · Entrada: "+brl(o.entrada)+" · Restante: "+brl(restanteOS(o))+(o.prazo?"\nPrazo: "+dataBR(o.prazo):"")+(num(o.garantiaDias)?"\nGarantia: "+num(o.garantiaDias)+" dias":"")}
+function resumoOS(id){var o=S.os.filter(function(x){return x.id===id})[0];waCliente(o.clienteWhats,textoOS(o))}
+function avisarPronto(id){var o=S.os.filter(function(x){return x.id===id})[0];var m=(S.config.msgPronto||"Seu aparelho está pronto!").replace("{nome}",o.cliente).replace("{modelo}",o.modelo).replace("{os}",o.numero).replace("{total}",brl(totalOS(o)));waCliente(o.clienteWhats,m)}
+function imprimirOS(id){var o=S.os.filter(function(x){return x.id===id})[0];
+ var checks=Object.keys(o.checklist||{}).join(", ")||"—";
+ $("printArea").innerHTML="<h1>Alexandre iPhone — Assistência Técnica</h1><p>Comprovante de entrada · OS "+o.numero+" · "+dataBR(o.dataEntrada)+"</p><pre>Cliente: "+esc(o.cliente)+"\nWhatsApp: "+esc(o.clienteWhats||"—")+"\nAparelho: "+esc(o.modelo)+" "+esc(o.capacidade||"")+" "+esc(o.cor||"")+(o.imei?"\nIMEI/Série: "+esc(o.imei):"")+"\nDefeito relatado: "+esc(o.defeito||"—")+"\nEstado na entrada: "+esc(o.estadoEntrada||"—")+"\nFuncionando na entrada: "+esc(checks)+"\nPeça/serviço: "+esc(o.pecaNome||"—")+"\nTotal: "+brl(totalOS(o))+" · Entrada: "+brl(o.entrada)+" · Restante: "+brl(restanteOS(o))+"\nPrazo: "+dataBR(o.prazo)+" · Garantia: "+num(o.garantiaDias)+" dias\n\nAssinatura do cliente: ______________________</pre>";
+ window.print()}
+function vClientes(){
+ var c=editando.clientes||{};
+ var h='<div class="card"><h2>'+ic("i-users")+(editando.clientes?"Editar cliente":"Novo cliente")+"</h2>"
+ +"<label>Nome</label><input id='cliNome' value='"+esc(c.nome||"")+"'>"
+ +"<label>WhatsApp</label><input id='cliWhats' inputmode='tel' value='"+esc(c.whats||"")+"' placeholder='(14) 90000-0000'>"
+ +"<label>Endereço completo</label><input id='cliEndereco' value='"+esc(c.endereco||"")+"'>"
+ +"<label>Observações</label><textarea id='cliObs'>"+esc(c.obs||"")+"</textarea>"
+ +"<div class='acoes'><button class='btn' onclick='salvarCliente()'>"+ic("i-check")+"Salvar cliente</button>"
+ +(editando.clientes?"<button class='btn sec' onclick='cancelarEdicao(\"clientes\")'>Cancelar edição</button>":"")+"</div></div>";
+ h+='<div class="card"><h2>'+ic("i-users")+"Clientes ("+S.clientes.length+")</h2>";
+ if(!S.clientes.length)h+="<p class='vazio'>Nenhum cliente ainda. Cadastre o primeiro acima.</p>";
+ h+=S.clientes.map(function(cl){
+  var oss=S.os.filter(function(o){return o.clienteId===cl.id||o.cliente===cl.nome});
+  var total=oss.reduce(function(a,o){return a+totalOS(o)},0);
+  return "<div class='item'><div class='topo'><b class='titulo'>"+esc(cl.nome)+(cl.exemplo?" (exemplo)":"")+"</b><span class='pill'>"+oss.length+" OS</span></div>"
+  +"<div class='meta'>"+(cl.whats?"WhatsApp: "+esc(cl.whats)+"\n":"")+(cl.endereco?esc(cl.endereco)+"\n":"")+"Total em serviços: <span class='valor'>"+brl(total)+"</span>"
+  +(oss.length?"\n"+oss.map(function(o){return "OS "+o.numero+" · "+esc(o.modelo)+" · "+esc(o.status)+" · "+brl(totalOS(o))}).join("\n"):"")+"</div>"
+  +"<div class='acoes'><button class='btn mini' onclick=\"waCliente('"+esc(cl.whats||"")+"','Olá, "+esc(cl.nome)+"! Aqui é o Alexandre, da Alexandre iPhone.')\">"+ic("i-chat")+"WhatsApp</button>"
+  +"<button class='btn mini sec' onclick=\"editarItem('clientes','"+cl.id+"')\">"+ic("i-edit")+"Editar</button>"
+  +"<button class='btn mini perigo' onclick=\"excluir('clientes','"+cl.id+"')\">"+ic("i-trash")+"Excluir</button></div></div>"}).join("");
+ return h+"</div>"}
+function salvarCliente(){var nome=$("cliNome").value.trim();if(!nome){toast("Informe o nome do cliente.");return}
+ var d={nome:nome,whats:$("cliWhats").value.trim(),endereco:$("cliEndereco").value.trim(),obs:$("cliObs").value.trim()};
+ if(editando.clientes){Object.assign(S.clientes.filter(function(x){return x.id===editando.clientes.id})[0],d);editando.clientes=null}else S.clientes.push(Object.assign({id:uid()},d));
+ salvar();toast("Cliente salvo.");render()}
+function vOrcamentos(){
+ var o=editando.orcamentos||{status:"Aguardando",validade:""};
+ var modOpts=MODELOS.map(function(m){return '<option'+(o.modelo===m?" selected":"")+">"+m+"</option>"}).join("");
+ var stOpts=["Aguardando","Aprovado","Recusado"].map(function(s){return '<option'+(o.status===s?" selected":"")+">"+s+"</option>"}).join("");
+ var h='<div class="card"><h2>'+ic("i-quote")+(editando.orcamentos?"Editar orçamento":"Novo orçamento")+"</h2>"
+ +"<div class='duas'><div><label>Cliente</label><input id='orcCliente' value='"+esc(o.cliente||"")+"'></div>"
+ +"<div><label>WhatsApp do cliente</label><input id='orcWhats' inputmode='tel' value='"+esc(o.whats||"")+"'></div></div>"
+ +"<div class='duas'><div><label>Serviço</label><input id='orcServico' value='"+esc(o.servico||"")+"' placeholder='Ex.: troca de tela'></div>"
+ +"<div><label>Modelo</label><select id='orcModelo'>"+modOpts+"</select></div></div>"
+ +"<div class='duas'><div><label>Valor da peça (R$)</label><input id='orcPeca' inputmode='decimal' value='"+(o.pecaValor||"")+"'></div>"
+ +"<div><label>Mão de obra (R$)</label><input id='orcMao' inputmode='decimal' value='"+(o.maoObra||"")+"'></div></div>"
+ +"<div class='duas'><div><label>Validade</label><input id='orcValidade' type='date' value='"+esc(o.validade||"")+"'></div>"
+ +"<div><label>Status</label><select id='orcStatus'>"+stOpts+"</select></div></div>"
+ +"<label>Observações</label><textarea id='orcObs'>"+esc(o.obs||"")+"</textarea>"
+ +"<div class='acoes'><button class='btn' onclick='salvarOrcamento()'>"+ic("i-check")+"Salvar orçamento</button>"
+ +(editando.orcamentos?"<button class='btn sec' onclick='cancelarEdicao(\"orcamentos\")'>Cancelar edição</button>":"")+"</div></div>";
+ h+='<div class="card"><h2>'+ic("i-quote")+"Orçamentos ("+S.orcamentos.length+")</h2>";
+ if(!S.orcamentos.length)h+="<p class='vazio'>Nenhum orçamento ainda.</p>";
+ h+=S.orcamentos.map(function(x){var t=num(x.pecaValor)+num(x.maoObra);
+  return "<div class='item'><div class='topo'><b class='titulo'>"+esc(x.cliente)+" · "+esc(x.servico)+"</b><span class='pill "+(x.status==="Aprovado"?"ok":x.status==="Recusado"?"ruim":"alerta")+"'>"+esc(x.status)+"</span></div>"
+  +"<div class='meta'>"+esc(x.modelo)+" · peça "+brl(x.pecaValor)+" + mão de obra "+brl(x.maoObra)+" = <span class='valor'>"+brl(t)+"</span>"+(x.validade?"\nVálido até "+dataBR(x.validade):"")+(x.obs?"\n"+esc(x.obs):"")+"</div>"
+  +"<div class='acoes'><button class='btn mini' onclick=\"orcVirarOS('"+x.id+"')\">"+ic("i-wrench")+"Virar OS</button>"
+  +"<button class='btn mini sec' onclick=\"orcWhats('"+x.id+"')\">"+ic("i-chat")+"Enviar no WhatsApp</button>"
+  +"<button class='btn mini sec' onclick=\"editarItem('orcamentos','"+x.id+"')\">"+ic("i-edit")+"Editar</button>"
+  +"<button class='btn mini perigo' onclick=\"excluir('orcamentos','"+x.id+"')\">"+ic("i-trash")+"Excluir</button></div></div>"}).join("");
+ return h+"</div>"}
+function salvarOrcamento(){var cli=$("orcCliente").value.trim();if(!cli){toast("Informe o cliente.");return}
+ var d={cliente:cli,whats:$("orcWhats").value.trim(),servico:$("orcServico").value.trim(),modelo:$("orcModelo").value,pecaValor:num($("orcPeca").value),maoObra:num($("orcMao").value),validade:$("orcValidade").value,status:$("orcStatus").value,obs:$("orcObs").value.trim()};
+ if(editando.orcamentos){Object.assign(S.orcamentos.filter(function(x){return x.id===editando.orcamentos.id})[0],d);editando.orcamentos=null}else S.orcamentos.push(Object.assign({id:uid()},d));
+ salvar();toast("Orçamento salvo: "+brl(d.pecaValor+d.maoObra));render()}
+function orcVirarOS(id){var x=S.orcamentos.filter(function(o){return o.id===id})[0];x.status="Aprovado";
+ var nova={id:uid(),numero:S.seqOS++,clienteId:"",cliente:x.cliente,clienteWhats:x.whats,modelo:x.modelo,cor:"",capacidade:"",imei:"",defeito:x.servico,diagnostico:"",estadoEntrada:"",checklist:{},senha:"",pecaId:"",pecaNome:x.servico,pecaCusto:0,pecaValor:num(x.pecaValor),maoObra:num(x.maoObra),desconto:0,entrada:0,prazo:hoje(),status:"Recebido",garantiaDias:90,obs:x.obs||"",dataEntrada:hoje(),dataEntrega:""};
+ S.os.push(nova);salvar();toast("Orçamento virou a OS "+nova.numero+".");ir("os")}
+function orcWhats(id){var x=S.orcamentos.filter(function(o){return o.id===id})[0];
+ waCliente(x.whats,"Olá, "+x.cliente+"! Aqui é o Alexandre, da Alexandre iPhone.\nOrçamento: "+x.servico+" ("+x.modelo+")\nPeça: "+brl(x.pecaValor)+" · Mão de obra: "+brl(x.maoObra)+"\nTotal: "+brl(num(x.pecaValor)+num(x.maoObra))+(x.validade?"\nVálido até "+dataBR(x.validade):"")+"\nPosso aprovar e começar?")}
+function vPecas(){
+ var p=editando.pecas||{};
+ var tipos=["Tela","Bateria","Conector de carga","Câmera","Alto-falante","Carcaça","Parafusos","Outra"].map(function(t){return '<option'+(p.tipo===t?" selected":"")+">"+t+"</option>"}).join("");
+ var modOpts=MODELOS.map(function(m){return '<option'+(p.modelo===m?" selected":"")+">"+m+"</option>"}).join("");
+ var h='<div class="card"><h2>'+ic("i-chip")+(editando.pecas?"Editar peça":"Nova peça no estoque")+"</h2>"
+ +"<div class='duas'><div><label>Nome da peça</label><input id='pecaNome' value='"+esc(p.nome||"")+"' placeholder='Ex.: tela OLED'></div>"
+ +"<div><label>Tipo</label><select id='pecaTipo'>"+tipos+"</select></div></div>"
+ +"<label>Modelo compatível</label><select id='pecaModelo'>"+modOpts+"</select>"
+ +"<div class='duas'><div><label>Quantidade</label><input id='pecaQtd' inputmode='numeric' value='"+(p.qtd==null?1:p.qtd)+"'></div>"
+ +"<div><label>Estoque mínimo</label><input id='pecaMin' inputmode='numeric' value='"+(p.minimo==null?1:p.minimo)+"'></div></div>"
+ +"<div class='duas'><div><label>Custo (R$)</label><input id='pecaCusto' inputmode='decimal' value='"+(p.custo||"")+"'></div>"
+ +"<div><label>Preço de venda (R$)</label><input id='pecaVenda' inputmode='decimal' value='"+(p.venda||"")+"'></div></div>"
+ +"<div class='acoes'><button class='btn' onclick='salvarPeca()'>"+ic("i-check")+"Salvar peça</button>"
+ +(editando.pecas?"<button class='btn sec' onclick='cancelarEdicao(\"pecas\")'>Cancelar edição</button>":"")+"</div></div>";
+ var repor=S.pecas.filter(function(x){return num(x.qtd)<=num(x.minimo)});
+ h+='<div class="card"><h2>'+ic("i-box")+"Estoque de peças ("+S.pecas.length+")</h2>";
+ if(repor.length)h+="<div class='acoes'><button class='btn sec' onclick='copiarListaCompras()'>"+ic("i-copy")+"Copiar lista de compras ("+repor.length+")</button></div>";
+ if(!S.pecas.length)h+="<p class='vazio'>Nenhuma peça cadastrada.</p>";
+ h+=S.pecas.map(function(x){var baixo=num(x.qtd)<=num(x.minimo);
+  return "<div class='item'><div class='topo'><b class='titulo'>"+esc(x.nome)+(x.exemplo?" (exemplo)":"")+"</b><span class='pill "+(baixo?"alerta":"ok")+"'>estoque "+num(x.qtd)+"</span></div>"
+  +"<div class='meta'>"+esc(x.tipo)+" · "+esc(x.modelo)+"\nCusto "+brl(x.custo)+" · venda <span class='valor'>"+brl(x.venda)+"</span> · mínimo "+num(x.minimo)+(baixo?"\n⚠ Repor esta peça":"")+"</div>"
+  +"<div class='acoes'><button class='btn mini sec' onclick=\"editarItem('pecas','"+x.id+"')\">"+ic("i-edit")+"Editar</button>"
+  +"<button class='btn mini perigo' onclick=\"excluir('pecas','"+x.id+"')\">"+ic("i-trash")+"Excluir</button></div></div>"}).join("");
+ return h+"</div>"}
+function salvarPeca(){var nome=$("pecaNome").value.trim();if(!nome){toast("Informe o nome da peça.");return}
+ var d={nome:nome,tipo:$("pecaTipo").value,modelo:$("pecaModelo").value,qtd:num($("pecaQtd").value),minimo:num($("pecaMin").value),custo:num($("pecaCusto").value),venda:num($("pecaVenda").value)};
+ if(editando.pecas){Object.assign(S.pecas.filter(function(x){return x.id===editando.pecas.id})[0],d);editando.pecas=null}else S.pecas.push(Object.assign({id:uid()},d));
+ salvar();toast("Peça salva.");render()}
+function copiarListaCompras(){var l=S.pecas.filter(function(x){return num(x.qtd)<=num(x.minimo)}).map(function(x){return "- "+x.nome+" ("+x.modelo+") — estoque "+num(x.qtd)}).join("\n");
+ copiar("Lista de compras — Alexandre iPhone\n"+l)}
+function vAgenda(){
+ var a=editando.agenda||{data:hoje(),tipo:"Retirada"};
+ var tipos=["Retirada","Entrega","Atendimento","Prazo de OS","Outro"].map(function(t){return '<option'+(a.tipo===t?" selected":"")+">"+t+"</option>"}).join("");
+ var h='<div class="card"><h2>'+ic("i-cal")+(editando.agenda?"Editar compromisso":"Novo compromisso")+"</h2>"
+ +"<label>Título</label><input id='agTitulo' value='"+esc(a.titulo||"")+"' placeholder='Ex.: cliente retira iPhone 12'>"
+ +"<div class='duas'><div><label>Tipo</label><select id='agTipo'>"+tipos+"</select></div>"
+ +"<div><label>Cliente</label><input id='agCliente' value='"+esc(a.cliente||"")+"'></div></div>"
+ +"<div class='duas'><div><label>Data</label><input id='agData' type='date' value='"+esc(a.data||hoje())+"'></div>"
+ +"<div><label>Hora</label><input id='agHora' type='time' value='"+esc(a.hora||"")+"'></div></div>"
+ +"<label>Endereço</label><input id='agEndereco' value='"+esc(a.endereco||"")+"'>"
+ +"<label>Observações</label><textarea id='agObs'>"+esc(a.obs||"")+"</textarea>"
+ +"<div class='acoes'><button class='btn' onclick='salvarAgenda()'>"+ic("i-check")+"Salvar compromisso</button>"
+ +(editando.agenda?"<button class='btn sec' onclick='cancelarEdicao(\"agenda\")'>Cancelar edição</button>":"")+"</div></div>";
+ var prazos=S.os.filter(function(o){return aberta(o)&&o.prazo}).sort(function(x,y){return x.prazo<y.prazo?-1:1});
+ h+='<div class="card"><h2>'+ic("i-clock")+"Prazos das OS abertas</h2>"+(prazos.length?prazos.map(function(o){var d=diasAte(o.prazo);return "<div class='item'><div class='topo'><b class='titulo'>OS "+o.numero+" · "+esc(o.cliente)+"</b><span class='pill "+(d<0?"ruim":d===0?"alerta":"")+"'>"+(d<0?"atrasado "+(-d)+"d":d===0?"hoje":"em "+d+"d")+"</span></div><div class='meta'>"+esc(o.modelo)+" · "+esc(o.status)+" · prazo "+dataBR(o.prazo)+"</div></div>"}).join(""):"<p class='vazio'>Nenhuma OS aberta com prazo.</p>")+"</div>";
+ var lista=S.agenda.slice().sort(function(x,y){return (x.data+x.hora)<(y.data+y.hora)?-1:1});
+ h+='<div class="card"><h2>'+ic("i-cal")+"Compromissos ("+lista.length+")</h2>"+(lista.length?lista.map(function(x){
+  return "<div class='item'><div class='topo'><b class='titulo'>"+esc(x.titulo)+"</b><span class='pill'>"+esc(x.tipo)+"</span></div>"
+  +"<div class='meta'>"+dataBR(x.data)+(x.hora?" às "+esc(x.hora):"")+(x.cliente?"\nCliente: "+esc(x.cliente):"")+(x.endereco?"\n"+esc(x.endereco):"")+(x.obs?"\n"+esc(x.obs):"")+"</div>"
+  +"<div class='acoes'><button class='btn mini sec' onclick=\"editarItem('agenda','"+x.id+"')\">"+ic("i-edit")+"Editar</button>"
+  +"<button class='btn mini perigo' onclick=\"excluir('agenda','"+x.id+"')\">"+ic("i-trash")+"Excluir</button></div></div>"}).join(""):"<p class='vazio'>Nenhum compromisso ainda.</p>")+"</div>";
+ return h}
+function salvarAgenda(){var t=$("agTitulo").value.trim();if(!t){toast("Informe o título.");return}
+ var d={titulo:t,tipo:$("agTipo").value,cliente:$("agCliente").value.trim(),data:$("agData").value,hora:$("agHora").value,endereco:$("agEndereco").value.trim(),obs:$("agObs").value.trim()};
+ if(editando.agenda){Object.assign(S.agenda.filter(function(x){return x.id===editando.agenda.id})[0],d);editando.agenda=null}else S.agenda.push(Object.assign({id:uid()},d));
+ salvar();toast("Compromisso salvo.");render()}
+function vFinanceiro(){
+ var f=editando.financeiro||{tipo:"entrada",data:hoje()};
+ var mes=hoje().slice(0,7);
+ var doMes=S.financeiro.filter(function(x){return String(x.data).slice(0,7)===mes});
+ var entradas=doMes.filter(function(x){return x.tipo==="entrada"}).reduce(function(a,x){return a+num(x.valor)},0);
+ var despesas=doMes.filter(function(x){return x.tipo==="despesa"}).reduce(function(a,x){return a+num(x.valor)},0);
+ var receber=S.os.filter(aberta).reduce(function(a,o){return a+Math.max(0,restanteOS(o))},0);
+ var lucro=S.os.filter(function(o){return o.status==="Entregue"}).reduce(function(a,o){return a+totalOS(o)-num(o.pecaCusto)},0);
+ var cats=["Serviço","Peça","Fornecedor","Ferramenta","Transporte","Aluguel","Outro"].map(function(c){return '<option'+(f.categoria===c?" selected":"")+">"+c+"</option>"}).join("");
+ var h='<div class="card"><h2>'+ic("i-wallet")+"Financeiro do Alexandre</h2><div class='grid'>"
+ +"<div class='stat'><b>"+brl(entradas)+"</b><span>Entradas do mês</span></div>"
+ +"<div class='stat'><b>"+brl(despesas)+"</b><span>Despesas do mês</span></div>"
+ +"<div class='stat'><b>"+brl(entradas-despesas)+"</b><span>Saldo do mês</span></div>"
+ +"<div class='stat'><b>"+brl(receber)+"</b><span>A receber das OS</span></div>"
+ +"<div class='stat'><b>"+brl(lucro)+"</b><span>Lucro estimado (OS entregues)</span></div></div></div>";
+ h+='<div class="card"><h2>'+ic("i-plus")+(editando.financeiro?"Editar lançamento":"Novo lançamento")+"</h2>"
+ +"<div class='duas'><div><label>Tipo</label><select id='finTipo'><option value='entrada'"+(f.tipo==="entrada"?" selected":"")+">Entrada</option><option value='despesa'"+(f.tipo==="despesa"?" selected":"")+">Despesa</option></select></div>"
+ +"<div><label>Categoria</label><select id='finCategoria'>"+cats+"</select></div></div>"
+ +"<label>Descrição</label><input id='finDesc' value='"+esc(f.descricao||"")+"'>"
+ +"<div class='duas'><div><label>Valor (R$)</label><input id='finValor' inputmode='decimal' value='"+(f.valor||"")+"'></div>"
+ +"<div><label>Data</label><input id='finData' type='date' value='"+esc(f.data||hoje())+"'></div></div>"
+ +"<div class='acoes'><button class='btn' onclick='salvarFinanceiro()'>"+ic("i-check")+"Salvar lançamento</button>"
+ +(editando.financeiro?"<button class='btn sec' onclick='cancelarEdicao(\"financeiro\")'>Cancelar edição</button>":"")+"</div></div>";
+ var lista=S.financeiro.slice().sort(function(x,y){return x.data<y.data?1:-1});
+ h+='<div class="card"><h2>'+ic("i-wallet")+"Lançamentos ("+lista.length+")</h2>"+(lista.length?lista.map(function(x){
+  return "<div class='item'><div class='topo'><b class='titulo'>"+esc(x.descricao)+"</b><span class='pill "+(x.tipo==="entrada"?"ok":"ruim")+"'>"+(x.tipo==="entrada"?"+ ":"− ")+brl(x.valor)+"</span></div>"
+  +"<div class='meta'>"+esc(x.categoria)+" · "+dataBR(x.data)+"</div>"
+  +"<div class='acoes'><button class='btn mini sec' onclick=\"editarItem('financeiro','"+x.id+"')\">"+ic("i-edit")+"Editar</button>"
+  +"<button class='btn mini perigo' onclick=\"excluir('financeiro','"+x.id+"')\">"+ic("i-trash")+"Excluir</button></div></div>"}).join(""):"<p class='vazio'>Nenhum lançamento ainda.</p>")+"</div>";
+ return h}
+function salvarFinanceiro(){var dsc=$("finDesc").value.trim();if(!dsc){toast("Informe a descrição.");return}
+ var d={tipo:$("finTipo").value,categoria:$("finCategoria").value,descricao:dsc,valor:num($("finValor").value),data:$("finData").value||hoje()};
+ if(editando.financeiro){Object.assign(S.financeiro.filter(function(x){return x.id===editando.financeiro.id})[0],d);editando.financeiro=null}else S.financeiro.push(Object.assign({id:uid()},d));
+ salvar();toast("Lançamento salvo.");render()}
+function vServicos(){
+ var s=editando.servicos||{};
+ var h='<div class="card"><h2>'+ic("i-phone")+"Serviços do Alexandre</h2><p class='sub'>Catálogo personalizado da assistência. Preço vazio aparece como “sob orçamento”.</p>"
+ +"<label>Nome do serviço</label><input id='srvNome' value='"+esc(s.nome||"")+"'>"
+ +"<label>Descrição</label><textarea id='srvDesc'>"+esc(s.desc||"")+"</textarea>"
+ +"<div class='duas'><div><label>Preço (R$, opcional)</label><input id='srvPreco' inputmode='decimal' value='"+(s.preco||"")+"'></div>"
+ +"<div><label>Tempo estimado</label><input id='srvTempo' value='"+esc(s.tempo||"")+"' placeholder='Ex.: 1 hora'></div></div>"
+ +"<div class='acoes'><button class='btn' onclick='salvarServico()'>"+ic("i-check")+(editando.servicos?"Salvar serviço":"Adicionar serviço")+"</button>"
+ +(editando.servicos?"<button class='btn sec' onclick='cancelarEdicao(\"servicos\")'>Cancelar edição</button>":"")+"</div></div>";
+ h+='<div class="card"><h2>'+ic("i-wrench")+"Catálogo ("+S.servicos.length+")</h2>"+S.servicos.map(function(x){
+  return "<div class='item'><div class='topo'><b class='titulo'>"+esc(x.nome)+"</b><span class='pill'>"+(num(x.preco)?brl(x.preco):"sob orçamento")+"</span></div>"
+  +"<div class='meta'>"+esc(x.desc||"")+(x.tempo?"\nTempo estimado: "+esc(x.tempo):"")+"</div>"
+  +"<div class='acoes'><button class='btn mini' onclick=\"pedirOrcamento('"+x.id+"')\">"+ic("i-chat")+"Pedir orçamento</button>"
+  +"<button class='btn mini sec' onclick=\"editarItem('servicos','"+x.id+"')\">"+ic("i-edit")+"Editar</button>"
+  +"<button class='btn mini perigo' onclick=\"excluir('servicos','"+x.id+"')\">"+ic("i-trash")+"Excluir</button></div></div>"}).join("")+"</div>";
+ return h}
+function salvarServico(){var nome=$("srvNome").value.trim();if(!nome){toast("Informe o nome do serviço.");return}
+ var d={nome:nome,desc:$("srvDesc").value.trim(),preco:$("srvPreco").value?num($("srvPreco").value):"",tempo:$("srvTempo").value.trim(),icone:"i-wrench"};
+ if(editando.servicos){Object.assign(S.servicos.filter(function(x){return x.id===editando.servicos.id})[0],d);editando.servicos=null}else S.servicos.push(Object.assign({id:uid()},d));
+ salvar();toast("Serviço salvo.");render()}
+function pedirOrcamento(id){var x=S.servicos.filter(function(s){return s.id===id})[0];
+ waConfig("Olá, Alexandre! Quero um orçamento de "+x.nome+" para meu iPhone. Pode me passar o valor e o prazo?")}
+function vGarantias(){
+ var lista=S.os.filter(function(o){return o.status==="Entregue"&&num(o.garantiaDias)}).sort(function(a,b){return garantiaFim(a)<garantiaFim(b)?-1:1});
+ var h='<div class="card"><h2>'+ic("i-shield")+"Garantias</h2><p class='sub'>OS entregues com garantia ativa, vencendo ou vencida.</p>";
+ if(!lista.length)h+="<p class='vazio'>Nenhuma garantia registrada ainda. Ao entregar uma OS, a garantia aparece aqui.</p>";
+ h+=lista.map(function(o){var fim=garantiaFim(o),d=diasAte(fim);
+  var pill=d<0?"<span class='pill ruim'>vencida</span>":d<=7?"<span class='pill alerta'>vence em "+d+"d</span>":"<span class='pill ok'>ativa · "+d+"d</span>";
+  return "<div class='item'><div class='topo'><b class='titulo'>OS "+o.numero+" · "+esc(o.cliente)+"</b>"+pill+"</div>"
+  +"<div class='meta'>"+esc(o.modelo)+" · "+esc(o.pecaNome||o.defeito||"")+"\nEntregue em "+dataBR(o.dataEntrega)+" · garantia de "+num(o.garantiaDias)+" dias, até "+dataBR(fim)+"</div>"
+  +"<div class='acoes'><button class='btn mini sec' onclick=\"waCliente('"+esc(o.clienteWhats||"")+"','Olá, "+esc(o.cliente)+"! Aqui é o Alexandre, da Alexandre iPhone, sobre a garantia do seu "+esc(o.modelo)+".')\">"+ic("i-chat")+"WhatsApp</button></div></div>"}).join("");
+ return h+"</div>"}
+function vAjustes(){
+ var c=S.config;
+ return '<div class="card"><h2>'+ic("i-gear")+"Dados do Alexandre</h2><p class='sub'>Preencha uma vez: os botões de WhatsApp e os textos do app passam a usar estes dados.</p>"
+ +"<label>Nome da assistência</label><input id='cfgNome' value='"+esc(c.nome||"")+"'>"
+ +"<label>Nome do técnico</label><input id='cfgTecnico' value='"+esc(c.tecnico||"")+"'>"
+ +"<label>WhatsApp do Alexandre (com DDD)</label><input id='cfgWhats' inputmode='tel' value='"+esc(c.whatsapp||"")+"' placeholder='(14) 90000-0000'>"
+ +"<div class='duas'><div><label>Endereço</label><input id='cfgEndereco' value='"+esc(c.endereco||"")+"'></div>"
+ +"<div><label>Cidade</label><input id='cfgCidade' value='"+esc(c.cidade||"")+"'></div></div>"
+ +"<div class='duas'><div><label>Instagram</label><input id='cfgInsta' value='"+esc(c.instagram||"")+"' placeholder='@alexandre.iphone'></div>"
+ +"<div><label>Horário de atendimento</label><input id='cfgHorario' value='"+esc(c.horario||"")+"' placeholder='Seg a sex, 9h às 18h'></div></div>"
+ +"<label>Chave Pix</label><input id='cfgPix' value='"+esc(c.pix||"")+"'>"
+ +"<label>Mensagem padrão de “aparelho pronto”</label><textarea id='cfgMsg'>"+esc(c.msgPronto||"")+"</textarea>"
+ +"<p class='sub'>Use {nome}, {modelo}, {os} e {total} que o app troca pelos dados da OS.</p>"
+ +"<div class='acoes'><button class='btn' onclick='salvarConfig()'>"+ic("i-check")+"Salvar dados</button></div></div>"
+ +cardInstalar()
+ +'<div class="card"><h2>'+ic("i-shield")+"Backup e dados</h2><p class='sub'>Tudo fica salvo neste aparelho. Faça backup de vez em quando.</p>"
+ +"<div class='acoes'><button class='btn sec' onclick='exportarBackup()'>"+ic("i-download")+"Exportar backup</button>"
+ +"<label class='btn sec' style='margin:0'>"+ic("i-copy")+"Importar backup<input type='file' accept='application/json' style='display:none' onchange='importarBackup(this)'></label></div>"
+ +"<h3>"+ic("i-trash")+"Limpeza</h3><div class='acoes'>"
+ +"<button class='btn sec' onclick='apagarExemplos()'>Apagar exemplos</button>"
+ +"<button class='btn perigo' onclick='zerarDados()'>Zerar todos os dados</button></div></div>"}
+function salvarConfig(){S.config={nome:$("cfgNome").value.trim()||"Alexandre iPhone",tecnico:$("cfgTecnico").value.trim(),whatsapp:$("cfgWhats").value.trim(),endereco:$("cfgEndereco").value.trim(),cidade:$("cfgCidade").value.trim(),instagram:$("cfgInsta").value.trim(),horario:$("cfgHorario").value.trim(),pix:$("cfgPix").value.trim(),msgPronto:$("cfgMsg").value};
+ salvar();cabecalho();toast("Dados do Alexandre salvos.");render()}
+function exportarBackup(){var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alexandre-iphone-backup.json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function importarBackup(input){var f=input.files&&input.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var dados=JSON.parse(r.result);if(!dados.config||!dados.os)throw new Error("inválido");S=dados;salvar();cabecalho();toast("Backup importado.");render()}catch(e){toast("Arquivo de backup inválido.")}};r.readAsText(f)}
+function apagarExemplos(){["os","clientes","pecas"].forEach(function(k){S[k]=S[k].filter(function(x){return !x.exemplo})});salvar();toast("Exemplos apagados.");render()}
+function zerarDados(){if(!confirm("Zerar TODOS os dados do app? Isso apaga OS, clientes, peças e financeiro deste aparelho."))return;S=estadoPadrao();S.os=[];S.clientes=[];S.pecas=[];salvar();cabecalho();toast("Dados zerados.");render()}
+function editarItem(col,id){editando[col]=S[col].filter(function(x){return x.id===id})[0];render();window.scrollTo(0,0)}
+function cancelarEdicao(col){editando[col]=null;render()}
+function excluir(col,id){if(!confirm("Excluir este item?"))return;S[col]=S[col].filter(function(x){return x.id!==id});salvar();toast("Excluído.");render()}
+function render(){
+ var v={inicio:vInicio,os:vOS,clientes:vClientes,orcamentos:vOrcamentos,pecas:vPecas,agenda:vAgenda,financeiro:vFinanceiro,servicos:vServicos,garantias:vGarantias,ajustes:vAjustes};
+ try{$("app").innerHTML=v[aba]()}catch(e){$("app").innerHTML='<div class="card"><h2>Algo travou nesta tela</h2><p class="sub">Toque em outra aba ou recarregue o app. Seus dados salvos não foram apagados.</p><button class="btn" onclick="location.reload()">Recarregar</button></div>'}}
+cabecalho();montarTabs();render();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
